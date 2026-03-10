@@ -1,0 +1,27 @@
+{
+  "name": "musicnfts-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "clean": "rimraf cache artifacts",
+    "build": "hardhat compile",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@types/node": "^20.11.30",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.5",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

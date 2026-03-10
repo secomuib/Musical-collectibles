@@ -1,0 +1,14 @@
+/* Generic fade-in used by modals */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Global background and text color */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(135deg, #1a0033, #1c0435ff, #1a1a1aff);
+  color: #fff;
+}
+

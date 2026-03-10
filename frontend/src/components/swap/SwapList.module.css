@@ -1,0 +1,654 @@
+/* SwapList.module.css */
+
+@keyframes swapCardSend {
+  0% {
+    transform: translateX(-60px) rotate(-4deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes swapCardReceive {
+  0% {
+    transform: translateX(60px) rotate(4deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes swapSparkle {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto 3rem;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.015); /* ultra subtle so the edge disappears into the page */
+  /* Let the global background show through so the edge color is exactly the page gradient */
+  background: transparent;
+  box-shadow: none;
+  padding: 2.2rem;
+  color: #fff;
+  backdrop-filter: blur(16px);
+  width: 100%;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.container::before {
+  content: none;
+}
+
+.container::after {
+  content: none;
+}
+
+.backgroundTop {
+  display: none;
+}
+
+.backgroundBottom {
+  display: none;
+}
+
+.backgroundBottom::after {
+  content: none;
+}
+
+.topBar {
+  text-align: center;
+  margin-bottom: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.38em;
+  color: rgba(201, 182, 255, 0.75);
+  margin: 0;
+}
+
+.title {
+  font-size: 2rem;
+  margin: 0;
+  font-weight: 700;
+  color: #f2eaff;
+  letter-spacing: 0.04em;
+}
+
+.loadingText {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  color: rgba(200, 196, 235, 0.7);
+}
+
+.statusNotice {
+  margin-top: 1.1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(167, 123, 255, 0.32);
+  background: rgba(90, 38, 190, 0.35);
+  padding: 0.75rem 1.15rem;
+  font-size: 0.85rem;
+  color: rgba(233, 222, 255, 0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.errorNotice {
+  margin-top: 1.1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 124, 124, 0.35);
+  background: rgba(150, 36, 55, 0.35);
+  padding: 0.75rem 1.15rem;
+  font-size: 0.85rem;
+  color: rgba(255, 214, 214, 0.94);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.emptyState {
+  margin-top: 1.4rem;
+  border-radius: 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  background: rgba(16, 14, 34, 0.75);
+  padding: 1.8rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(215, 209, 240, 0.7);
+}
+
+.proposalStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.proposalCard {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(140deg, rgba(18, 15, 40, 0.92), rgba(24, 18, 46, 0.78));
+  padding: 1.6rem;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.proposalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  color: rgba(200, 196, 235, 0.7);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.statusChip {
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+}
+
+.statusChipActive {
+  border: 1px solid rgba(56, 201, 137, 0.45);
+  background: rgba(33, 115, 82, 0.35);
+  color: rgba(178, 255, 216, 0.85);
+}
+
+.statusChipInactive {
+  border: 1px solid rgba(180, 184, 210, 0.32);
+  background: rgba(68, 72, 98, 0.3);
+  color: rgba(193, 196, 220, 0.8);
+}
+
+.previewLayout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+  width: 100%;
+}
+
+.previewShell {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(135deg, rgba(16, 14, 34, 0.85), rgba(10, 8, 24, 0.78));
+  padding: 1.1rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.previewLabel {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: rgba(196, 194, 235, 0.75);
+  margin-bottom: 0.5rem;
+}
+
+.previewThumb {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  aspect-ratio: 1 / 1;
+  background-size: cover;
+  background-position: center;
+  background-color: rgba(60, 40, 120, 0.5);
+}
+
+.previewTitle {
+  margin: 0.65rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f6efff;
+}
+
+.previewLink {
+  background: none;
+  border: none;
+  color: rgb(142, 224, 255);
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.previewLink:hover {
+  text-decoration: underline;
+}
+
+.previewLinkDisabled {
+  color: rgba(200, 196, 235, 0.5);
+  cursor: default;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.7rem;
+}
+
+.actionButton {
+  flex: 1 1 120px;
+  border-radius: 16px;
+  border: none;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.actionButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.actionButton:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.actionButtonAccept {
+  background: linear-gradient(130deg, #2dd27d, #19b36b);
+  box-shadow: 0 18px 32px rgba(20, 105, 70, 0.45);
+}
+
+.actionButtonReject {
+  background: linear-gradient(130deg, rgba(62, 48, 120, 0.2), rgba(104, 76, 190, 0.25));
+  box-shadow: 0 14px 24px rgba(35, 25, 80, 0.35);
+}
+
+.actionButtonCancel {
+  background: linear-gradient(130deg, #f05a74, #d34055);
+  box-shadow: 0 18px 32px rgba(120, 24, 44, 0.45);
+}
+
+/* Success modal */
+.successOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 4, 15, 0.85);
+  backdrop-filter: blur(24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 2rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.successModal {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(16, 10, 38, 0.95), rgba(10, 6, 26, 0.92));
+  color: #fff;
+  padding: 3.9rem 2.6rem 2.4rem;
+  box-shadow: 0 30px 100px rgba(8, 5, 20, 0.85);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  max-height: 96vh;
+}
+
+.cancelModal {
+  border: 1px solid rgba(255, 140, 140, 0.28);
+  background: linear-gradient(140deg, rgba(28, 12, 22, 0.95), rgba(12, 7, 12, 0.92));
+  box-shadow: 0 30px 90px rgba(80, 20, 32, 0.65);
+}
+
+.successSparkle {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(150, 110, 255, 0.25), transparent 65%);
+  animation: swapSparkle 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cancelSparkle {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 10%, rgba(255, 120, 120, 0.25), transparent 65%);
+  animation: swapSparkle 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.successClose {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.66rem;
+  padding: 0.4rem 1.1rem;
+  cursor: pointer;
+}
+
+.cancelClose {
+  border-color: rgba(255, 140, 140, 0.5);
+  color: rgba(255, 210, 210, 0.9);
+}
+
+.successBadge {
+  font-size: 0.7rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(210, 196, 255, 0.7);
+  margin-bottom: 0.5rem;
+}
+
+.cancelBadge {
+  color: rgba(255, 185, 185, 0.85);
+}
+
+.successTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 0.4rem;
+}
+
+.cancelTitle {
+  color: #ffe6e6;
+}
+
+.successSubtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(222, 218, 255, 0.75);
+}
+
+.cancelSubtitle {
+  color: rgba(255, 215, 215, 0.78);
+}
+
+.successCardGrid {
+  margin-top: 1.8rem;
+  display: grid;
+  gap: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.successCardSend {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.85rem;
+  background: linear-gradient(135deg, rgba(76, 38, 120, 0.45), rgba(24, 16, 48, 0.9));
+  box-shadow: 0 18px 38px rgba(8, 6, 20, 0.55);
+}
+
+.successCardReceive {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.85rem;
+  background: linear-gradient(135deg, rgba(34, 120, 96, 0.45), rgba(16, 26, 40, 0.9));
+  box-shadow: 0 18px 38px rgba(8, 6, 20, 0.55);
+}
+
+.cancelCardSend {
+  background: linear-gradient(135deg, rgba(120, 44, 62, 0.5), rgba(40, 16, 26, 0.9));
+  border: 1px solid rgba(255, 128, 128, 0.35);
+  box-shadow: 0 18px 38px rgba(70, 18, 28, 0.6);
+}
+
+.cancelCardReceive {
+  background: linear-gradient(135deg, rgba(50, 60, 90, 0.45), rgba(24, 26, 40, 0.9));
+  border: 1px solid rgba(190, 200, 220, 0.28);
+  box-shadow: 0 18px 38px rgba(24, 26, 40, 0.55);
+}
+
+.successCardLabel {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(219, 214, 255, 0.7);
+  margin-bottom: 0.8rem;
+}
+
+.successTokenCard {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(135deg, rgba(18, 15, 42, 0.95), rgba(12, 8, 26, 0.92));
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cancelTokenCard {
+  border: 1px solid rgba(255, 128, 128, 0.28);
+  background: linear-gradient(135deg, rgba(34, 22, 30, 0.95), rgba(22, 12, 20, 0.92));
+}
+
+.successTokenCardSend {
+  animation: swapCardSend 0.8s ease forwards;
+}
+
+.successTokenCardReceive {
+  animation: swapCardReceive 0.8s ease forwards;
+}
+
+.cancelTokenCardSend {
+  animation: swapCardSend 0.8s ease forwards;
+}
+
+.cancelTokenCardReceive {
+  animation: swapCardReceive 0.8s ease forwards;
+}
+
+.successTokenImage {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(135deg, rgba(88, 66, 150, 0.55), rgba(34, 20, 60, 0.9));
+  background-size: cover;
+  background-position: center;
+  max-height: min(220px, 60vw);
+}
+
+.successTokenTitle {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.successTokenAlbum {
+  margin: 0.1rem 0 0;
+  color: rgba(214, 210, 248, 0.72);
+  font-size: 0.6rem;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .wrapper {
+    padding: 0 1.2rem;
+  }
+
+  .container {
+    padding: 1.8rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .previewLayout {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .successModal {
+    max-width: 640px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 0 1rem;
+  }
+
+  .container {
+    padding: 1.5rem 1.3rem;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .badge {
+    font-size: 0.68rem;
+  }
+
+  .proposalCard {
+    padding: 1.3rem;
+  }
+
+  .proposalHeader {
+    font-size: 0.68rem;
+  }
+
+  .previewLayout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .previewLabel {
+    font-size: 0.68rem;
+  }
+
+  .previewTitle {
+    font-size: 1.05rem;
+  }
+
+  .previewLink {
+    font-size: 1rem;
+  }
+
+  .actionRow {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .actionButton {
+    flex: 1 1 100%;
+    font-size: 0.72rem;
+  }
+
+  .successOverlay {
+    padding: 1.25rem 1rem;
+  }
+
+  .successModal {
+    max-width: 92%;
+    padding: 2.4rem 1.4rem 1.3rem;
+    max-height: 88vh;
+  }
+
+  .successTitle {
+    font-size: 1.8rem;
+  }
+
+  .successCardGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .wrapper {
+    padding: 0 0.75rem;
+  }
+
+  .container {
+    padding: 1.2rem 1rem;
+  }
+
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .proposalCard {
+    padding: 1.1rem;
+  }
+
+  .previewTitle {
+    font-size: 0.95rem;
+  }
+
+  .actionButton {
+    font-size: 0.68rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .successModal {
+    max-width: 94%;
+    padding: 1.9rem 1.1rem 1rem;
+    max-height: 86vh;
+  }
+
+  .successTitle {
+    font-size: 1.5rem;
+  }
+
+  .successTokenTitle {
+    font-size: 0.7rem;
+  }
+
+  .successTokenAlbum {
+    font-size: 0.52rem;
+  }
+
+  .successTokenImage {
+    border-radius: 10px;
+    max-height: 160px;
+    aspect-ratio: 1 / 1;
+  }
+}

@@ -1,0 +1,11 @@
+node_modules
+.env
+.cache
+artifacts
+cache
+dist
+coverage
+typechain
+typechain-types
+frontend/node_modules
+frontend/dist
